@@ -19,6 +19,10 @@ const varMinVersion = {
   // have to be gated on the version rather than probed.
   'flood.max.unscoped': [1, 16, 0],
   'flood.max.advert': [1, 16, 0],
+  // LoRa FEM gain controls (board-specific; boards without a FEM answer
+  // "Error: unsupported", so hasVar() hides them).
+  'radio.fem.rxgain': [1, 18, 0],
+  'radio.fem.txgain': [1, 18, 0],
 };
 
 function parseFirmwareVersion(verString) {
@@ -81,6 +85,8 @@ createApp({
           'loop.detect': 'off',
           cad: false,
           'radio.rxgain': false,
+          'radio.fem.rxgain': false,
+          'radio.fem.txgain': false,
           'adc.multiplier': 0,
         },
         varsDevice: {}
@@ -550,7 +556,7 @@ createApp({
 
           if(rebootKeys.has(key)) needsReboot = true;
 
-          if(['repeat', 'allow.read.only', 'cad', 'radio.rxgain'].includes(key)) {
+          if(['repeat', 'allow.read.only', 'cad', 'radio.rxgain', 'radio.fem.rxgain', 'radio.fem.txgain'].includes(key)) {
             value = value ? 'on' : 'off';
           }
 
@@ -993,9 +999,13 @@ createApp({
           const vars = app.device.vars;
           for (const key of Object.keys(vars)) {
             if (key in data.vars && supportsVar(key)) {
-              vars[key] = typeof data.vars[key] === 'object'
-                ? { ...data.vars[key] }
-                : data.vars[key];
+              let v = data.vars[key];
+              // Boolean vars may be written by hand as "on"/"off" (CLI form).
+              if (typeof vars[key] === 'boolean' && typeof v === 'string') {
+                if (/^(on|true|1)$/i.test(v)) v = true;
+                else if (/^(off|false|0)$/i.test(v)) v = false;
+              }
+              vars[key] = typeof v === 'object' ? { ...v } : v;
             }
           }
           if (data.vars['prv.key']) {
@@ -1095,6 +1105,8 @@ createApp({
       'get af', 'set af', 'get dutycycle', 'set dutycycle',
       'get cad', 'set cad', 'get int.thresh', 'set int.thresh',
       'get radio.rxgain', 'set radio.rxgain',
+      'get radio.fem.rxgain', 'set radio.fem.rxgain',
+      'get radio.fem.txgain', 'set radio.fem.txgain',
       'get rxdelay', 'set rxdelay',
       'get txdelay', 'set txdelay', 'get direct.txdelay', 'set direct.txdelay',
       'get agc.reset.interval', 'set agc.reset.interval',

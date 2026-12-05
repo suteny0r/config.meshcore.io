@@ -771,6 +771,27 @@
               </div>
             </label>
           </div>
+          <div class="row" v-if="hasVar('radio.fem.rxgain')">
+            <label class="checkbox">
+              <input type="checkbox" v-model="app.device.vars['radio.fem.rxgain']">
+              <span>FEM RX gain (LNA)</span>
+              <div class="tooltip right max" @click.stop>
+                External LoRa front-end receive LNA. Separate from RX boosted gain.
+                Only shown on boards that support it.
+              </div>
+            </label>
+          </div>
+          <div class="row" v-if="hasVar('radio.fem.txgain')">
+            <label class="checkbox">
+              <input type="checkbox" v-model="app.device.vars['radio.fem.txgain']">
+              <span>FEM TX gain (PA)</span>
+              <div class="tooltip right max" @click.stop>
+                Software-selected external PA gain. On Station G3, remove the PA PL1
+                jumper first. Applied to hardware at the next transmit.
+                Keep total output within local RF limits.
+              </div>
+            </label>
+          </div>
           <div class="row">
             <label class="checkbox">
               <input type="checkbox" v-model="app.device.vars.repeat">
