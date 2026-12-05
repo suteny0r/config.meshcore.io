@@ -879,16 +879,23 @@ createApp({
       }
     }
 
-    const hasChanges = computed(() => {
+    // Names of everything that differs from what was last read from the device.
+    const changedItems = computed(() => {
       const vars = app.device.vars;
       const varsDevice = app.device.varsDevice;
+      const items = [];
       for (const key of Object.keys(vars)) {
         if (!(key in varsDevice)) continue;
-        if (JSON.stringify(vars[key]) !== JSON.stringify(varsDevice[key])) return true;
+        if (JSON.stringify(vars[key]) !== JSON.stringify(varsDevice[key])) items.push(key);
       }
-      return !!app.device.password || !!app.device.importPrvKey
-        || regionsChanged.value || aclChanged.value;
+      if (app.device.password) items.push('admin password');
+      if (app.device.importPrvKey) items.push('private key');
+      if (regionsChanged.value) items.push('regions');
+      if (aclChanged.value) items.push('access list');
+      return items;
     });
+
+    const hasChanges = computed(() => changedItems.value.length > 0);
 
     /**
      * Load a region tree from an exported config. Regions the device already
@@ -1289,7 +1296,7 @@ createApp({
       setData, snackbar, showMessage, setRadioPreset,
       mapDialog, showMap, setMapLatLon, requestLocation,
       dutyCycle, ownerInfoBytes, onOwnerInfoInput,
-      hasChanges, exportConfig, importConfig, copyPrvKey,
+      hasChanges, changedItems, exportConfig, importConfig, copyPrvKey,
       nameBytes, nameMaxBytes, onNameInput,
       vanityDialog, vanity,
       openVanityDialog, closeVanityDialog, startVanityGen, cancelVanityGen, applyVanityKey,
