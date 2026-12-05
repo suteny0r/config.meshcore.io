@@ -47,7 +47,7 @@ createApp({
       connecting: false,
       connected: false,
       locked: true,
-      showAdvanced: localStorage.getItem('show.advanced') === '1',
+      showAdvanced: localStorage.getItem('show.advanced') !== '0',
       busy: '',
       presets: [],
       map: null,
