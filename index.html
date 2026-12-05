@@ -358,6 +358,18 @@
               </div>
             </button>
           </div>
+          <div class="field border label max" v-if="hasVar('advert.loc')">
+            <select v-model="app.device.vars['advert.loc']">
+              <option value="none">None (no location in adverts)</option>
+              <option value="prefs">Prefs (latitude/longitude above)</option>
+              <option value="share">Share (GPS position)</option>
+            </select>
+            <label>Advert location</label>
+            <div class="tooltip right max bottom" @click.stop>
+              Which location, if any, is included in adverts.<br>
+              Default: prefs
+            </div>
+          </div>
         </fieldset>
 
         <fieldset :disabled="app.locked">
@@ -379,6 +391,14 @@
             <div class="tooltip right max bottom" @click.stop>
               Sets/updates the guest password. Leaving this empty is recommended, as it gives users access to owner info
               and neighbors functionality.
+            </div>
+          </div>
+          <div class="field border label max" v-if="hasVar('ro.password')">
+            <input placeholder=" " v-model="app.device.vars['ro.password']">
+            <label>Read-only password</label>
+            <div class="tooltip right max bottom" @click.stop>
+              Password for read-only logins. Must differ from the admin and guest passwords.
+              Leave empty to disable read-only logins. Requires firmware 1.19+
             </div>
           </div>
         </fieldset>

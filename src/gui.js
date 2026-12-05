@@ -23,6 +23,7 @@ const varMinVersion = {
   // "Error: unsupported", so hasVar() hides them).
   'radio.fem.rxgain': [1, 18, 0],
   'radio.fem.txgain': [1, 18, 0],
+  'ro.password': [1, 19, 0],
 };
 
 function parseFirmwareVersion(verString) {
@@ -75,6 +76,8 @@ createApp({
           'flood.advert.interval': 0,
           'advert.interval': 0,
           'guest.password': '',
+          'ro.password': '',
+          'advert.loc': 'prefs',
           lat: 0,
           lon: 0,
           'int.thresh': 0,
@@ -1095,6 +1098,8 @@ createApp({
       'get public.key', 'get prv.key', 'set prv.key', 'get role',
       'get acl', 'setperm',
       'get guest.password', 'set guest.password',
+      'get ro.password', 'set ro.password',
+      'get advert.loc', 'set advert.loc',
       'get allow.read.only', 'set allow.read.only',
       // node
       'get name', 'set name', 'get lat', 'set lat', 'get lon', 'set lon',
